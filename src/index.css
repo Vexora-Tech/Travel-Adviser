@@ -1,0 +1,46 @@
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(14, 110, 99, 0.22);
+}
+
+/* Slim, quiet scrollbar for the internally scrolling place list. */
+.place-list-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(14, 110, 99, 0.35) transparent;
+}
+.place-list-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.place-list-scroll::-webkit-scrollbar-thumb {
+  background: rgba(14, 110, 99, 0.35);
+  border-radius: 999px;
+}
+.place-list-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes pin-drop {
+  from {
+    transform: translate(-50%, -130%);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -100%);
+    opacity: 1;
+  }
+}
+
+.map-pin {
+  animation: pin-drop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
